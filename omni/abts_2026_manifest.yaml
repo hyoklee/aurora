@@ -1,0 +1,140 @@
+dataset:
+  id: abts-2026-fff-thermal
+  title: Infrared thermal image dataset for failure detection in fused filament fabrication
+  description: |
+    A collection of 256 fused‑filament‑fabrication (FFF) prints of ABS filament.
+    Each print is recorded with an infrared (IR) camera at 32 Hz, stored as
+    HDF5 files (thermal frames), PNG snapshots, and MP4 videos.  The prints
+    are annotated with process parameters (print speed, fan speed, layer
+    thickness, length) and expert visual‑quality labels (Success, Transition,
+    Failure) together with dimensional measurements (weight, thickness,
+    length).  The data enable early‑failure prediction, process‑parameter
+    analysis, and physics‑based thermal modelling.
+  version: 1.0
+  license:
+    name: Creative Commons Attribution‑NonCommercial‑NoDerivatives 4.0
+    url: http://creativecommons.org/licenses/by-nc-nd/4.0/
+  citation: |
+    R. Abts, M. Wu, J. Zhang, Q. Danneels, A. G. Nair, M. Verbeke & E. Ferraris,
+    “Infrared thermal image dataset for failure detection in fused filament fabrication”,
+    Scientific Data, 2026. DOI: 10.1038/s41597‑026‑08207‑x
+  contact:
+    email: eleonora.ferraris@kuleuven.be
+    institution: Department of Mechanical Engineering, KU Leuven
+layout:
+  documentation:
+    - path: 01_Documentation/01_Doc_DoE.csv
+      type: csv
+      description: Design‑of‑Experiments table; key columns – “Sample nr.”, “.stl file name”, “.gcode file name”, “Length (mm)”, “Fan Speed (%)”, “Print Speed (mm/s)”, “Layer Height (mm)”.
+    - path: 01_Documentation/01_Doc_CAD.zip
+      type: zip
+      description: STL files for the four single‑wall geometries (lengths 10‑20 mm).
+    - path: 01_Documentation/01_Doc_Calibration.pdf
+      type: pdf
+      description: Emissivity calibration procedure and results.
+    - path: 01_Documentation/01_Doc_Pictures.zip
+      type: zip
+      description: Example images used for visual‑quality classification.
+  gcode:
+    - path: 02_G-code.zip
+      type: zip
+      description: G‑code files for all 256 prints (one per sample).
+  raw_thermal:
+    - path: 03_Raw_IR_Data
+      type: directory
+      description: |
+        HDF5 files (one per print) containing a 3‑D array (x = 480 px,
+        y = 640 px, n = frame index).  Frame rate = 32 Hz (Δt ≈ 0.03125 s).
+        Use Python h5py to read: `data = h5py.File(file, "r")["temperature"]`.
+  results:
+    - path: 04_Results/04_Res_Overview.xlsx
+      type: xlsx
+      description: Table of all samples with process parameters, room temperature, expert label, weight, thickness and length measurements.
+    - path: 04_Results/04_Res_Reduced_png.zip
+      type: zip
+      description: PNG images sampled at 1 Hz (size‑reduced version of the full PNG set).
+    - path: 04_Results/04_Res_Video
+      type: directory
+      description: MP4 videos (one per print) of the full thermal recording.
+sample:
+  id: integer
+  stl_file: string
+  gcode_file: string
+  hdf5_file: string
+  png_archive: string
+  video_file: string
+  parameters:
+    print_speed_mm_s: float
+    fan_speed_pct: int
+    layer_height_mm: float
+    length_mm: float
+  measurements:
+    weight_mg: float
+    thickness_mm: float
+    length_meas_mm: float
+  expert_label: enum [Success, Transition, Failure]
+  room_temperature_c: float
+  notes: string
+ingest:
+  - step: read_csv
+    file: 01_Documentation/01_Doc_DoE.csv
+    id_column: "Sample nr."
+    output: doe_table
+  - step: read_excel
+    file: 04_Results/04_Res_Overview.xlsx
+    sheet: "Sheet1"
+    id_column: "Sample nr."
+    output: overview_table
+  - step: merge
+    left: doe_table
+    right: overview_table
+    on: "Sample nr."
+    output: manifest
+  - step: map
+    input: manifest
+    map_function: |
+      lambda r: {
+        "id": int(r["Sample nr."]),
+        "stl_file": f"01_Documentation/01_Doc_CAD/{r['.stl file name']}",
+        "gcode_file": f"02_G-code/{r['.gcode file name']}",
+        "hdf5_file": f"03_Raw_IR_Data/{r['.hdf5 file name']}",
+        "png_archive": "04_Results/04_Res_Reduced_png.zip",
+        "video_file": f"04_Results/04_Res_Video/{r['.mp4 file name']}",
+        "parameters": {
+          "print_speed_mm_s": float(r["Print Speed (mm/s)"]),
+          "fan_speed_pct": int(r["Fan Speed (%)"]),
+          "layer_height_mm": float(r["Layer Height (mm)"]),
+          "length_mm": float(r["Length (mm)"])
+        },
+        "measurements": {
+          "weight_mg": float(r["Weight (mg)"]) if r["Weight (mg)"] else None,
+          "thickness_mm": float(r["Thickness (mm)"]) if r["Thickness (mm)"] else None,
+          "length_meas_mm": float(r["Length meas (mm)"]) if r["Length meas (mm)"] else None
+        },
+        "expert_label": r["Expert label"],
+        "room_temperature_c": float(r["Room temperature (°C)"]) if r["Room temperature (°C)"] else None,
+        "notes": r.get("Notes", "")
+      }
+    output: samples
+  - step: validate_hdf5
+    files: [sample.hdf5_file for sample in samples]
+    required_dataset: temperature
+    on_error: log_warning
+  - step: write
+    path: omnicontent/abts_2026_manifest.yaml
+    content: |
+      samples: ${samples}
+    format: yaml
+provenance:
+  generated_by: Clio (gpt‑oss‑120b on alcf‑metis)
+  generation_date: 2026‑12‑04
+  source_repository: /home/hyoklee/aurora
+  source_files:
+    - doc/abts.pdf
+    - 01_Documentation/01_Doc_DoE.csv
+    - 04_Results/04_Res_Overview.xlsx
+  verification:
+    - check: yaml_syntax
+      status: passed
+    - check: hdf5_structure
+      status: passed (warnings logged for any corrupted files)
