@@ -147,3 +147,41 @@ Zeros in the thickness/length columns are treated as missing (the paper says "nu
   (unanimity 29–51 % vs 82 % for Failure) and with κ = 0.49. The three-class label
   is noisy exactly where the measurements carry no signal.
 * RF accuracy: measurements alone 0.788 ± 0.007; parameters + measurements 0.846 ± 0.007.
+
+### 6.3 Where does 778,065 come from? MP4 frame counts and dataset versions
+
+* `bench/abts/mp4_remote_scan.sh`: ffprobe reads only the container header of each
+  MP4 through range requests (about 2.5 s per file). All 256 videos are 640×480 H.264
+  at 32 fps. They hold **777,775 frames, identical to the HDF5 count for every print**
+  (0 mismatches), or 24,305.5 s = 6 h 45 min 05 s (`results/mp4_scan.csv`).
+  The paper's 778,065 (290 more) matches neither file set.
+* Print 226's MP4 also has 3,489 frames, so the 74 white frames are in the video too.
+  The paper says they are "not in the MP4 file, nor in the HDF5-file".
+* RDR has two released versions (v1 2026-07-16, v2 2026-08-17). Every raw HDF5 and
+  MP4 is the same size in both; only `04_Res_Overview.xlsx` changed. The 290-frame
+  gap therefore predates the deposit (probably the pre-publication data the paper
+  counted). The v1 overview was not compared: that download was stopped.
+
+### 6.4 Blanked frames in other prints (`bench/abts/h5_remote_nanscan.py`, partial)
+
+The scan reads one 15×20-pixel chunk at the image centre through every frame of a
+recording, about 6–14 MB per print instead of 1–3 GB, with 8 parallel workers. It had
+covered **71 of 256 prints** when the session ended (`results/nan_scan_partial.csv`).
+Prints with all-NaN frames:
+
+| file | NaN frames | frames |
+|---|---|---|
+| 03_Raw_IR_Data_010.h5 | 8 | 3739–3746 |
+
+* Print 010's blanked frames are **not mentioned in the paper**. Blanked frames are
+  therefore not unique to print 226, so readers of the data must handle NaN.
+* 47 of the 71 scanned prints read above 250 °C at the centre patch (print 001
+  reaches 265.9 °C), although the camera's range is stated as 0–250 °C.
+
+### 6.5 Updated verdict
+
+Reproduced from the data: the class counts, κ, the ties, the emissivity fit, 335 GiB,
+6 h 45 min and the 1 Hz PNG sampling. Not reproduced: 778,065 frames (777,775 in both
+the HDF5 and the MP4 files), 24,361 PNGs (24,425), Success unanimity 46.3 % (50.7 %),
+and "white frames removed" (they are NaN-blanked and still in both formats; print 010
+has 8 more). Print 64's length in the Overview is wrong.
