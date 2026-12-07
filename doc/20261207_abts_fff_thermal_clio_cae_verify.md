@@ -5,8 +5,11 @@ dataset for failure detection in fused filament fabrication", *Scientific Data* 
 doi:10.1038/s41597-026-08207-x) with CLIO CAE using `omni/abts_2026_manifest.yaml`,
 identify the main claim, run experiments on the data and verify it.
 
-**Status: work in progress** (committed early before a system maintenance window).
-Items marked *pending* were still running.
+**Verdict: the dataset supports the paper's main claims** (256 prints, labels 73/108/75,
+κ = 0.49, ε = 0.814, 335 GiB, 6 h 45 min), with several small inconsistencies: the frame
+total (777,775 vs 778,065), the PNG count (24,425 vs 24,361), the Success unanimity
+(50.7 % vs 46.3 %), print 64's length, and print 226's white frames, which are
+NaN-blanked in the HDF5, not removed.
 
 ## 1. Main claim
 
@@ -34,9 +37,12 @@ OMNI, `omni/abts_2026.omni.yaml`, using the `dataverse://` source of clio-core P
   remotely: **13 HTTP requests, 3.3 MB, 6.8 s** for 25,059 members.
 * `clio-cae omni/abts_2026.omni.yaml` into a private runtime (`bench/abts/clio_abts.yaml`,
   port 9713): tables, calibration files, CAD, G-code members and the full raw recording of
-  print 226. The CLI returned in 112 s; assimilation is asynchronous (*pending: CTE
-  read-back and print-226 frame analysis with `bench/abts/cte_abts.py`*).
-* The other 255 raw HDF5 files (347 GB) were not downloaded: `bench/abts/h5_remote_scan.py`
+  print 226. The CLI returned in 112 s. The runtime then held 307 objects under tag `abts`.
+  `bench/abts/cte_abts.py export` wrote the 306 non-HDF5 objects (18 MB) back out of CTE,
+  and they are byte-identical to the staged files. `abts_verify.py` run on the CTE export
+  gives the same report as on the staged files. Print 226's decoded array,
+  (3489, 480, 640) float64 = 8.57 GB, was read back from CTE in 10.6 s.
+* The other 255 raw HDF5 files (~358 GB) were not downloaded: `bench/abts/h5_remote_scan.py`
   reads only their HDF5 headers over HTTP range requests of the presigned object-store URL
   (1 request per file). Each file holds one dataset `temperature`, shape
   **(n, 480, 640) float64, gzip** — frame axis first, not (x, y, n) as the paper states.
@@ -57,13 +63,20 @@ OMNI, `omni/abts_2026.omni.yaml`, using the `dataverse://` source of clio-core P
 | "no temperature trend in ε" | — | per-temperature zero-error ε 0.77–0.87 for 50–250 °C (25 °C degenerate) | ✅ roughly |
 | PNG count | 24,361 | zip holds **24,425** print PNGs (+118 colormap PNGs, 2 scripts = 24,545; the README says 24,545 / 24,543) | ❌ off by 64 |
 | PNG sampling | 1 Hz | every print exactly frames 1, 33, 65, … | ✅ |
-| print 226 white frames removed | f_3416–f_3489 | PNGs stop at f_3393, but the HDF5 has **3,489 frames**, i.e. it still runs to f_3489 | ⚠️ *pending*: frame statistics from CTE |
-| total frames / duration / size | 778,065 / 6 h 45 min / 335 GB | *pending* (header scan at 200/256 files when committed) | — |
+| print 226 white frames removed | 74 frames, f_3416–f_3489, "not in the MP4 nor in the HDF5" | the HDF5 still has 3,489 frames. Frames 3416–3489 (**exactly 74**) are all **NaN**, and frame 3415 is the last real one. The PNGs stop at f_3393 | ⚠️ blanked, not removed: count and range match |
+| HDF5 files / layout | 256, (x, y, n) = 480×640×n | 256, `temperature` (n, 480, 640) float64 gzip | ⚠️ axis order |
+| total frames | 778,065 | **777,775** (−290; 693–11,318 frames per print) | ❌ small mismatch |
+| recording time | 6 h 45 min | 777,775 / 32 Hz = **6 h 45 min 05 s** | ✅ |
+| data size | 335 GB | 359,965,588,353 B = 360.0 GB = **335.2 GiB** | ✅ (the paper's "GB" is GiB) |
+| PNGs vs HDF5 | — | 255 prints have exactly ceil(n/32) PNGs. Print 226 has 3 fewer (its NaN frames), so 24,428 − 3 = 24,425 | ✅ PNGs consistent with the HDF5, not with the paper's 24,361 |
 
 Other data issues found:
 
 * Print 64: `Length` is 10 mm in `01_Doc_DoE.csv` and in its G-code name
-  (`02_Gcode_SW10_064`) but 12.5 mm in `04_Res_Overview.xlsx`.
+  (`02_Gcode_SW10_064`), but 12.5 mm in `04_Res_Overview.xlsx`. The G-code's extruding
+  X extent (77.666 mm, which includes skirt and brim) equals that of print 63 (10 mm)
+  and differs from print 65 (12.5 mm, 78.916 mm). The print is 10 mm; the Overview
+  value is wrong.
 * `01_Doc_Cal_Result.xlsx` holds a stale cell "Emmissivity with error = 0: 0.7937";
   the published 0.814 comes from the averaged fit, which the raw files reproduce exactly.
 * 65 thickness points are stored as 0 rather than null (paper: "set to null").
@@ -74,4 +87,16 @@ Other data issues found:
 * `bench/abts/h5_remote_scan.py` — HDF5 header scan through range requests
 * `bench/abts/abts_verify.py` — recomputes every number above
 * `bench/abts/cte_abts.py` — reads the ingested objects back from clio-core
-* `bench/abts/results/` — JSON report, partial HDF5 scan, PNG member list
+* `bench/abts/results/verify_full.json` — the full report; `h5_scan.csv` — header of all
+  256 raw files (1 range request each, 256 files in about 25 min); `png_names.txt`;
+  `print226_frames.csv` — per-frame mean/min/max/p99/std of print 226, read from CTE
+* `bench/abts/runs/clio_cae_omni.log` — the clio-cae run
+
+## 5. With vs without CAE
+
+| step | without | with CAE `dataverse://` + header scan |
+|---|---|---|
+| get the tables, calibration, CAD, G-code | download 02_G-code.zip + files by hand | `clio-cae`, G-code members range-read out of the zip |
+| count PNGs | download 3.56 GB zip | zip directory only: 3.3 MB, 6.8 s |
+| frame counts of 256 recordings | download 360 GB (the RDR large-download procedure) | 256 header reads, one 256 KiB range each |
+| print 226 frames | download 1.6 GB, decompress on every read | ingested once, 8.57 GB decoded array read from CTE in 10.6 s |

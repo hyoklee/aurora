@@ -110,5 +110,29 @@
   "200": 0.84,
   "225": 0.822,
   "250": 0.81
+ },
+ "h5_files": 256,
+ "h5_shapes_tail": [
+  "480x640"
+ ],
+ "h5_dtypes": [
+  "float64"
+ ],
+ "h5_total_frames": 777775,
+ "h5_total_bytes": 359965588353,
+ "h5_total_GB_GiB": [
+  360.0,
+  335.2
+ ],
+ "recording_time_at_32Hz": "6h45m05s",
+ "h5_frames_min_max": [
+  693,
+  11318
+ ],
+ "h5_frames_print_226": 3489,
+ "png_print_images": 24425,
+ "png_expected_ceil_n_over_32": 24428,
+ "png_vs_h5_mismatch_prints": {
+  "226": -3
  }
 }

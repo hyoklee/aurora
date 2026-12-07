@@ -5,7 +5,7 @@ tags: additive-manufacturing,fff,infrared,thermography,abs,kuleuven,rdr,datavers
 # Abts et al., "An infrared thermal image dataset for failure detection in fused
 # filament fabrication", Scientific Data 2026, doi:10.1038/s41597-026-08207-x.
 # Data: KU Leuven RDR (a Dataverse), doi:10.48804/B0CMEN, v2.0, CC-BY-4.0,
-#   564 files, 395.6 GB (256 raw IR HDF5 = 347 GB, 256 MP4, 2 zips of images).
+#   564 files, 395.6 GB (256 raw IR HDF5 = 360.0 GB = 335.2 GiB, 256 MP4, zips).
 #
 # This is the executable CAE form of omni/abts_2026_manifest.yaml. That file
 # was written by a model from the paper: its paths and column names do not

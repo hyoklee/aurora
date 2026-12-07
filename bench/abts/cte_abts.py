@@ -25,7 +25,7 @@ def export(out):
         if r["path"].endswith(".h5") and r["member"] == "":
             continue  # HDF5 datasets live in their own tags, see frames226
         data = cg.read_bytes(r["tag"])
-        p = os.path.join(out, r["path"] + ("/" + r["member"] if r["member"] else ""))
+        p = os.path.join(out, r["path"])
         os.makedirs(os.path.dirname(p), exist_ok=True)
         open(p, "wb").write(data)
         n += 1; b += len(data)
