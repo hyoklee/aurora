@@ -1,0 +1,65 @@
+{
+ "by_label_median": {
+  "weight_mg": {
+   "Failure": 90.0,
+   "Success": 106.3,
+   "Transition": 99.8
+  },
+  "thickness_mean": {
+   "Failure": 1.263,
+   "Success": 0.529,
+   "Transition": 0.548
+  },
+  "thickness_cv": {
+   "Failure": 0.379,
+   "Success": 0.267,
+   "Transition": 0.28
+  },
+  "thickness_missing": {
+   "Failure": 1.0,
+   "Success": 0.0,
+   "Transition": 0.0
+  },
+  "length_rel_mean": {
+   "Failure": 0.817,
+   "Success": 0.965,
+   "Transition": 0.971
+  },
+  "length_rel_top": {
+   "Failure": 0.697,
+   "Success": 0.949,
+   "Transition": 0.961
+  },
+  "length_top_minus_bottom": {
+   "Failure": -0.28,
+   "Success": -0.044,
+   "Transition": -0.032
+  }
+ },
+ "spearman_vs_label": {
+  "weight_mg": 0.272,
+  "thickness_mean": -0.731,
+  "thickness_cv": -0.223,
+  "thickness_missing": -0.542,
+  "length_rel_mean": 0.522,
+  "length_rel_top": 0.532,
+  "length_top_minus_bottom": 0.557
+ },
+ "auc_failure_vs_rest": {
+  "weight_mg": 0.678,
+  "thickness_mean": 0.995,
+  "thickness_cv": 0.641,
+  "thickness_missing": 0.753,
+  "length_rel_mean": 0.948,
+  "length_rel_top": 0.95,
+  "length_top_minus_bottom": 0.957
+ },
+ "rf_acc_measurements": [
+  0.788,
+  0.007
+ ],
+ "rf_acc_params+measurements": [
+  0.846,
+  0.007
+ ]
+}

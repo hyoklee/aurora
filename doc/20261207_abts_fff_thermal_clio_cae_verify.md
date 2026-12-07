@@ -127,3 +127,23 @@ baseline, how much do the four DoE settings explain *without* any thermal data
 * Consequence for users of the dataset: a thermal-image model must beat about 80 %
   three-class accuracy (AUC 0.96 for failure detection) to show that the images add
   information beyond the slicer settings. The paper reports no such baseline.
+
+### 6.2 Do the measurements agree with the expert labels? (`bench/abts/measure_vs_label.py`)
+
+Zeros in the thickness/length columns are treated as missing (the paper says "null").
+
+| measurement | Failure | Transition | Success | AUC, Failure vs rest |
+|---|---|---|---|---|
+| mean wall thickness (mm) | 1.263 | 0.548 | 0.529 | **0.995** |
+| top length / nominal | 0.697 | 0.961 | 0.949 | 0.950 |
+| (top − bottom length) / nominal | −0.280 | −0.032 | −0.044 | 0.957 |
+| weight (mg) | 90.0 | 99.8 | 106.3 | 0.678 |
+| thickness points missing | 1 | 0 | 0 | 0.753 |
+
+* Failure is objectively visible: a collapsed wall is about 2.4× thicker and its top
+  is about 30 % short. Thickness alone almost reproduces the Failure label.
+* **Transition and Success are not separable by any measurement** (medians within
+  0.02 mm and 1 %). This agrees with the experts' low agreement on those two classes
+  (unanimity 29–51 % vs 82 % for Failure) and with κ = 0.49. The three-class label
+  is noisy exactly where the measurements carry no signal.
+* RF accuracy: measurements alone 0.788 ± 0.007; parameters + measurements 0.846 ± 0.007.
