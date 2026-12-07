@@ -100,3 +100,30 @@ Other data issues found:
 | count PNGs | download 3.56 GB zip | zip directory only: 3.3 MB, 6.8 s |
 | frame counts of 256 recordings | download 360 GB (the RDR large-download procedure) | 256 header reads, one 256 KiB range each |
 | print 226 frames | download 1.6 GB, decompress on every read | ingested once, 8.57 GB decoded array read from CTE in 10.6 s |
+
+## 6. Follow-up experiments
+
+### 6.1 Process parameters alone predict the label (`bench/abts/param_baseline.py`)
+
+The paper offers the data for "early failure prediction" from thermal images. As a
+baseline, how much do the four DoE settings explain *without* any thermal data
+(print 64 corrected to 10 mm; 5-fold stratified CV, 10 repeats;
+`results/param_baseline.json`)?
+
+| model (inputs: speed, fan, layer, length, 2·length/speed) | accuracy | balanced acc. |
+|---|---|---|
+| majority class | 0.422 | 0.333 |
+| logistic regression | 0.767 ± 0.013 | 0.770 |
+| random forest | **0.801 ± 0.010** | 0.807 |
+| random forest, Failure vs rest | **AUC 0.963** | |
+| random forest, 129 unanimous prints only | 0.814 | |
+
+* **Fan speed dominates** (Spearman ρ = +0.66 with F<T<S, p ≈ 1e-33). The mean label
+  score rises monotonically from 0.09 at 0 % fan to 1.59 at 100 % fan. More cooling
+  gives better ABS walls in this setup.
+* Slower printing (ρ = −0.26), longer walls (ρ = +0.25) and the derived layer time
+  (ρ = +0.36) also help: all of them give each layer more time to cool. Layer thickness
+  is non-monotonic (best at 0.05 mm, worst at 0.2 mm).
+* Consequence for users of the dataset: a thermal-image model must beat about 80 %
+  three-class accuracy (AUC 0.96 for failure detection) to show that the images add
+  information beyond the slicer settings. The paper reports no such baseline.
