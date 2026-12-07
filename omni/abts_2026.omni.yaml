@@ -1,0 +1,38 @@
+# OMNI
+name: abts_2026
+tags: additive-manufacturing,fff,infrared,thermography,abs,kuleuven,rdr,dataverse
+
+# Abts et al., "An infrared thermal image dataset for failure detection in fused
+# filament fabrication", Scientific Data 2026, doi:10.1038/s41597-026-08207-x.
+# Data: KU Leuven RDR (a Dataverse), doi:10.48804/B0CMEN, v2.0, CC-BY-4.0,
+#   564 files, 395.6 GB (256 raw IR HDF5 = 347 GB, 256 MP4, 2 zips of images).
+#
+# This is the executable CAE form of omni/abts_2026_manifest.yaml. That file
+# was written by a model from the paper: its paths and column names do not
+# match the repository (01_Doc_DOE/ not 01_Doc_DoE.csv at top level, sheet
+# "Tabelle1" not "Sheet1", "Sampel nr." in the CSV, no ".hdf5 file name"
+# column, per-expert vote columns it does not list), and its licence is the
+# article's (CC BY-NC-ND), not the data's (CC-BY-4.0).
+#
+# What is ingested (run with `clio-cae omni/abts_2026.omni.yaml`, clio-core
+# built with the CAE dataverse:// source and HDF5, see bench/abts/clio_env.sh):
+#   * every table and calibration file the paper's numbers come from,
+#   * the CAD and G-code (members of 02_G-code.zip, range-read, not downloaded),
+#   * one raw IR recording, print 226 (1.6 GB on RDR, 8.6 GB decoded), the
+#     print with the white frames the paper says were removed.
+# The other 255 raw recordings are only read as HDF5 headers (frame counts),
+# by bench/abts/h5_remote_scan.py; the PNG zip only as its zip directory.
+transfers:
+  - src: "dataverse://rdr.kuleuven.be/doi:10.48804/B0CMEN"
+    dst: "iowarp::abts"
+    format: "hdf5"
+    dataset_filter:
+      include_patterns:
+        - "00_README.txt"
+        - "01_Documentation/01_Doc_DOE/01_Doc_DoE.csv"
+        - "01_Documentation/01_Doc_Calibration/*"
+        - "01_Documentation/01_Doc_CAD/*"
+        - "02_G-code.zip/*"
+        - "04_Results/04_Res_Overview.xlsx"
+        - "03_Raw_IR_Data/03_Raw_IR_Data_226.h5"
+        - "hdf5:*/temperature"

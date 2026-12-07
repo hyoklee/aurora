@@ -1,0 +1,31 @@
+# Private clio-core runtime for the ABTS (FFF thermal) verification (port 9713,
+# apart from the CLIO agent's 9413 and other benchmarks). RAM tier only: the
+# ingest is ~9 GB, almost all of it print 226's decoded temperature frames.
+networking:
+  port: 9713
+runtime:
+  num_threads: 16
+  queue_depth: 4096
+compose:
+  - mod_name: clio_bdev
+    pool_name: "ram::abts_default_bdev"
+    pool_query: local
+    pool_id: "301.0"
+    bdev_type: ram
+    capacity: "16g"
+  - mod_name: clio_cae_core
+    pool_name: cae_main
+    pool_query: local
+    pool_id: "400.0"
+    next_pool_id: "512.0"
+  - mod_name: clio_cte_core
+    pool_name: cte_main
+    pool_query: local
+    pool_id: "512.0"
+    storage:
+      - path: "ram::abts_cte_ram"
+        bdev_type: "ram"
+        capacity_limit: "48g"
+        score: 1.0
+    dpe:
+      dpe_type: "max_bw"

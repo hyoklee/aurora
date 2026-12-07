@@ -1,0 +1,53 @@
+[97m/home/hyoklee/clio-core.dataverse/context-runtime/src/manager.cc:181 INFO 2157794 ClientInit RuntimeManager::ClientInit[0m
+[97m/home/hyoklee/clio-core.dataverse/context-runtime/src/config_manager.cc:144 INFO 2157794 ClientInit Config at: /home/hyoklee/aurora/bench/abts/clio_abts.yaml[0m
+[97m/home/hyoklee/clio-core.dataverse/context-runtime/src/ipc_manager.cc:314 INFO 2157794 ClientInit IpcManager::ClientInit: IPC mode = SHM (auto-selected)[0m
+[97m/home/hyoklee/clio-core.dataverse/context-runtime/src/ipc_manager.cc:334 INFO 2157794 ClientInit IpcManager::ClientInit: retry_timeout = 60s[0m
+[97m/home/hyoklee/clio-core.dataverse/context-runtime/src/ipc_manager.cc:342 INFO 2157794 ClientInit IpcManager::ClientInit: try_new_servers = 0[0m
+[97m/home/hyoklee/clio-core.dataverse/context-transport-primitives/lightbeam/include/clio_ctp/lightbeam/zmq_transport.h:154 INFO 2157794 GetSharedContext [ZeroMqTransport] Created shared context with 8 I/O threads[0m
+[97m/home/hyoklee/clio-core.dataverse/context-runtime/src/ipc_manager.cc:395 INFO 2157794 ClientInit IpcManager: DEALER transport connected to port 9716[0m
+[97m/home/hyoklee/clio-core.dataverse/context-runtime/src/ipc_manager.cc:425 INFO 2157794 ClientInit IpcManager: client response listener bound to port 37373[0m
+[97m/home/hyoklee/clio-core.dataverse/context-runtime/src/ipc_manager.cc:1633 INFO 2157794 WaitForLocalServer Waiting for runtime via lightbeam (timeout=30s)[0m
+[97m/home/hyoklee/clio-core.dataverse/context-runtime/src/ipc_manager.cc:1743 INFO 2157794 WaitForLocalServer Successfully connected to runtime (generation=2057836478072597, server_pid=2157320, shm_in_shards=1)[0m
+[97m/home/hyoklee/clio-core.dataverse/context-runtime/src/ipc_manager.cc:1439 INFO 2157794 ClientInitShm ClientInitShm: attached metadata segment 'chi_metadata_segment_hyoklee_9713'[0m
+[97m/home/hyoklee/clio-core.dataverse/context-runtime/src/ipc_manager.cc:1464 INFO 2157794 ClientInitShm ClientInitShm: response SHM ring 'clio-2157794-shm-out' (1MB)[0m
+[97m/home/hyoklee/clio-core.dataverse/context-runtime/src/ipc_manager.cc:3428 INFO 2157794 IncreaseClientShm IpcManager::IncreaseClientShm: Creating clio_2157794_0 with size 570425344 (536870912 + 33554432 overhead)[0m
+[97m/home/hyoklee/clio-core.dataverse/context-runtime/src/ipc_manager.cc:3472 INFO 2157794 IncreaseClientShm IpcManager::IncreaseClientShm: Created allocator clio_2157794_0 with ID (2157794.0)[0m
+[97m/home/hyoklee/clio-core.dataverse/context-runtime/src/manager.cc:230 INFO 2157794 ClientInit ClientInit: Creating admin client with kAdminPoolId=PoolId(major:1, minor:0)[0m
+[97m/home/hyoklee/clio-core.dataverse/context-runtime/src/manager.cc:236 INFO 2157794 ClientInit ClientInit: Admin client created, pool_id_=PoolId(major:1, minor:0)[0m
+[97m/home/hyoklee/clio-core.dataverse/context-assimilation-engine/core/src/omni_loader.cc:76 INFO 2157794 LoadOmni Loading OMNI file: /home/hyoklee/aurora/omni/abts_2026.omni.yaml[0m
+[97m/home/hyoklee/clio-core.dataverse/context-assimilation-engine/core/src/omni_loader.cc:199 INFO 2157794 LoadOmni   Loaded transfer 1/1: [0m
+[97m/home/hyoklee/clio-core.dataverse/context-assimilation-engine/core/src/omni_loader.cc:200 INFO 2157794 LoadOmni     src: dataverse://rdr.kuleuven.be/doi:10.48804/B0CMEN[0m
+[97m/home/hyoklee/clio-core.dataverse/context-assimilation-engine/core/src/omni_loader.cc:201 INFO 2157794 LoadOmni     dst: iowarp::abts[0m
+[97m/home/hyoklee/clio-core.dataverse/context-assimilation-engine/core/src/omni_loader.cc:202 INFO 2157794 LoadOmni     format: hdf5[0m
+    dataset_filter.include_patterns: ["00_README.txt", "01_Documentation/01_Doc_DOE/01_Doc_DoE.csv", "01_Documentation/01_Doc_Calibration/*", "01_Documentation/01_Doc_CAD/*", "02_G-code.zip/*", "04_Results/04_Res_Overview.xlsx", "03_Raw_IR_Data/03_Raw_IR_Data_226.h5", "hdf5:*/temperature"]
+[32m/home/hyoklee/clio-core.dataverse/context-assimilation-engine/core/src/omni_loader.cc:232 SUCCESS 2157794 LoadOmni Successfully loaded 1 transfer(s) from OMNI file[0m
+[97m/home/hyoklee/clio-core.dataverse/context-assimilation-engine/core/util/clio_cae.cc:134 INFO 2157794 main Calling ParseOmni...[0m
+[31m/home/hyoklee/clio-core.dataverse/context-runtime/src/../include/clio_runtime/ipc/ipc_cpu2cpu_impl.h:234 ERROR 2157794 RecvOut [HANGWATCH-CLIENT] waited 60000 ms for task TaskId(pid:2157794, tid:2157794, major:3, replica:0, unique:3, node:0, net_key:198231408) (pool PoolId(major:400, minor:0), method 10) over SHM[0m
+[32m/home/hyoklee/clio-core.dataverse/context-assimilation-engine/core/util/clio_cae.cc:184 SUCCESS 2157794 main ParseOmni completed successfully![0m
+[97m/home/hyoklee/clio-core.dataverse/context-assimilation-engine/core/util/clio_cae.cc:185 INFO 2157794 main   Tasks scheduled: 1[0m
+[97m/home/hyoklee/clio-core.dataverse/context-assimilation-engine/core/util/clio_cae.cc:188 INFO 2157794 main   NOTE: assimilation is ASYNCHRONOUS -- tasks are scheduled, not complete. Poll `cte_search '<dst>.*'` to confirm blobs have landed.[0m
+[97m/home/hyoklee/clio-core.dataverse/context-runtime/src/ipc_manager.cc:4729 INFO 2157804 RecvZmqClientThread [CountClientRecv] TOTAL responses=2 misses=0 identity_mismatches=0[0m
+[97m/home/hyoklee/clio-core.dataverse/context-runtime/src/ipc_manager.cc:3145 INFO 2157794 ClearClientPool [ClientPool] Cleared 0 persistent connections and 0 dial-backs[0m
+	Command being timed: "clio-cae /home/hyoklee/aurora/omni/abts_2026.omni.yaml"
+	User time (seconds): 2.57
+	System time (seconds): 5.63
+	Percent of CPU this job got: 7%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:52.29
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 12480
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1076
+	Minor (reclaiming a frame) page faults: 7960
+	Voluntary context switches: 808495
+	Involuntary context switches: 48
+	Swaps: 0
+	File system inputs: 1482496
+	File system outputs: 32
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

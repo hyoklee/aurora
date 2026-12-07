@@ -1,0 +1,114 @@
+{
+ "n_prints": 256,
+ "raters_per_print": [
+  3
+ ],
+ "class_counts": {
+  "Transition": 108,
+  "Success": 75,
+  "Failure": 73
+ },
+ "fleiss_kappa": 0.4872,
+ "ties_1_1_1": 7,
+ "majority_matches_label": 256,
+ "tie_prints_labels": {
+  "Transition": 7
+ },
+ "unanimity": {
+  "Failure": {
+   "unanimous/label_count": 82.2,
+   "unanimous_count": 60,
+   "votes_share_in_unanimous": 70.3,
+   "agreement_P_j": 75.4
+  },
+  "Transition": {
+   "unanimous/label_count": 28.7,
+   "unanimous_count": 31,
+   "votes_share_in_unanimous": 32.1,
+   "agreement_P_j": 56.2
+  },
+  "Success": {
+   "unanimous/label_count": 50.7,
+   "unanimous_count": 38,
+   "votes_share_in_unanimous": 51.4,
+   "agreement_P_j": 68.0
+  }
+ },
+ "doe_levels": {
+  "Print Speed (mm/s)": [
+   20,
+   37,
+   54,
+   71,
+   88,
+   105,
+   122,
+   140
+  ],
+  "Fan Speed (%)": [
+   0,
+   14,
+   28,
+   42,
+   57,
+   71,
+   85,
+   100
+  ],
+  "Layer Height (mm)": [
+   0.05,
+   0.1,
+   0.2,
+   0.3
+  ],
+  "Length (mm)": [
+   10.0,
+   12.5,
+   15.0,
+   20.0
+  ]
+ },
+ "doe_unique_combinations": 256,
+ "doe_vs_overview_param_mismatch": 1,
+ "null_thickness_points": 65,
+ "nan_thickness_points": 0,
+ "cal_files": 40,
+ "cal_frames_per_file": [
+  60,
+  96
+ ],
+ "cal_sampling_dt_s": [
+  0.03125,
+  0.05
+ ],
+ "cal_mean_error_by_eps": {
+  "0.7": 12.8,
+  "0.8": -0.12,
+  "0.9": -8.46,
+  "1.0": -19.159
+ },
+ "cal_fit_from_dat": {
+  "slope": -104.215,
+  "intercept": 84.848,
+  "r2": 0.9933,
+  "eps_zero": 0.8142
+ },
+ "cal_paper_fit_root": 0.8142,
+ "cal_fit_all_points": {
+  "slope": -104.215,
+  "intercept": 84.848,
+  "eps_zero": 0.8142
+ },
+ "cal_eps_zero_per_T": {
+  "25": -7.25,
+  "50": 0.821,
+  "75": 0.816,
+  "100": 0.865,
+  "125": 0.765,
+  "150": 0.806,
+  "175": 0.794,
+  "200": 0.84,
+  "225": 0.822,
+  "250": 0.81
+ }
+}
