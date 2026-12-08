@@ -208,6 +208,21 @@ and "white frames removed" (they are NaN-blanked and still in both formats; prin
 has 8 more mid-recording, the only other print with blanked frames). Print 64's
 length in the Overview is wrong. Most prints read above the stated 250 °C range.
 
-Open item: the v1 `04_Res_Overview.xlsx` (the only file that differs between RDR v1
-and v2) was not compared, because that download was declined. It is the remaining lead
-on the Success-unanimity figure of 46.3 %.
+### 6.6 RDR v1 vs v2 of `04_Res_Overview.xlsx`
+
+The only file that differs between RDR v1 (2026-07-16) and v2 (2026-08-17):
+
+* **v1 has no vote columns.** `Failure/Transition/Success votes` first appear in v2,
+  so κ and unanimity cannot be traced to an earlier vote table.
+* v1 has an extra sheet with **one expert's individual ratings** (F 65 / T 98 / S 93).
+  These ratings are consistent with the v2 votes: on all 256 prints, the expert's class
+  has at least one vote. They agree with the final label on 83.6 % of prints (Failure
+  87.7 %, Transition 75.9 %, Success 90.7 %). Here too, the expert's "Success" is the
+  least reliable: 25 of their 93 Success prints ended up Transition. None of these
+  figures, nor any other tried, gives the paper's 46.3 %, so that number stays
+  **unexplained**.
+* **v2 introduced the 0-for-null values.** The 65 missing thickness points were
+  empty (null) in v1, as the paper describes, and are 0 in v2. Readers of v2 must turn
+  them back into missing values. Averaging the zeros underestimates the thickness of
+  failed prints.
+* Print 64's 12.5 mm length is already in v1, so the error predates the deposit.
