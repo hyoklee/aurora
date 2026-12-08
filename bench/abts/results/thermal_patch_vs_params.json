@@ -1,0 +1,17 @@
+{
+ "params": {
+  "acc": 0.801,
+  "sd": 0.01,
+  "failure_auc": 0.963
+ },
+ "thermal_patch": {
+  "acc": 0.689,
+  "sd": 0.017,
+  "failure_auc": 0.931
+ },
+ "params+thermal_patch": {
+  "acc": 0.811,
+  "sd": 0.017,
+  "failure_auc": 0.966
+ }
+}

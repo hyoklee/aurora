@@ -5,7 +5,7 @@ dataset for failure detection in fused filament fabrication", *Scientific Data* 
 doi:10.1038/s41597-026-08207-x) with CLIO CAE using `omni/abts_2026_manifest.yaml`,
 identify the main claim, run experiments on the data and verify it.
 
-**Verdict: the dataset supports the paper's main claims** (256 prints, labels 73/108/75,
+**Verdict (complete, 2026-12-08): the dataset supports the paper's main claims** (256 prints, labels 73/108/75,
 κ = 0.49, ε = 0.814, 335 GiB, 6 h 45 min), with several small inconsistencies: the frame
 total (777,775 vs 778,065), the PNG count (24,425 vs 24,361), the Success unanimity
 (50.7 % vs 46.3 %), print 64's length, and print 226's white frames, which are
@@ -162,21 +162,42 @@ Zeros in the thickness/length columns are treated as missing (the paper says "nu
   gap therefore predates the deposit (probably the pre-publication data the paper
   counted). The v1 overview was not compared: that download was stopped.
 
-### 6.4 Blanked frames in other prints (`bench/abts/h5_remote_nanscan.py`, partial)
+### 6.4 Blanked frames and over-range readings in all 256 prints (`bench/abts/h5_remote_nanscan.py`)
 
-The scan reads one 15×20-pixel chunk at the image centre through every frame of a
-recording, about 6–14 MB per print instead of 1–3 GB, with 8 parallel workers. It had
-covered **71 of 256 prints** when the session ended (`results/nan_scan_partial.csv`).
-Prints with all-NaN frames:
+The scan reads one 15×20-pixel chunk at the image centre through every frame of every
+recording over range requests: **1.82 GB and 27,724 requests in total, 0.5 % of the
+360 GB**, 8 parallel workers (resumed once after the maintenance outage). The
+complete table is `results/nan_scan.csv`; it covers all 777,775 frames.
 
-| file | NaN frames | frames |
+| print | frames | all-NaN frames | range |
+|---|---|---|---|
+| 010 | 4,647 | 8 | 3739–3746 (mid-recording) |
+| 226 | 3,489 | 74 | 3416–3489 (the tail; the paper's "removed" frames) |
+
+* Only these two prints contain blanked frames (82 frames in total). Print 010's are
+  **not mentioned in the paper**, and they sit in the middle of the recording, so a
+  reader that assumes finite values will break or bias statistics there.
+* **172 of 256 prints read above 250 °C** at the centre patch (maximum 275.1 °C). The
+  paper sets the camera range to 0–250 °C and the nozzle to 250 °C. Over-range readings
+  are more common at low fan speed (91 % of prints at 0–14 % fan, 47 % at 85–100 %),
+  so they are probably the nozzle or fresh strand seen at ε = 0.814. Users should not
+  treat 250 °C as a hard ceiling of the data.
+
+### 6.4b A crude thermal feature against the parameter baseline (`results/thermal_patch_vs_params.json`)
+
+Centre-patch features: max, mean, frames ≥ 249 °C, and recording duration.
+Random forest, 5-fold CV, 10 repeats:
+
+| inputs | accuracy | Failure-vs-rest AUC |
 |---|---|---|
-| 03_Raw_IR_Data_010.h5 | 8 | 3739–3746 |
+| process parameters | 0.801 ± 0.010 | 0.963 |
+| centre-patch thermal features only | 0.689 ± 0.017 | 0.931 |
+| parameters + thermal features | 0.811 ± 0.017 | 0.966 |
 
-* Print 010's blanked frames are **not mentioned in the paper**. Blanked frames are
-  therefore not unique to print 226, so readers of the data must handle NaN.
-* 47 of the 71 scanned prints read above 250 °C at the centre patch (print 001
-  reaches 265.9 °C), although the camera's range is stated as 0–250 °C.
+The fixed centre patch carries real signal (0.69 vs 0.42 majority), but on top of the
+settings it adds about one point, within noise. Demonstrating the paper's "early
+failure prediction" needs wall-aligned, time-resolved thermal features, not this
+patch.
 
 ### 6.5 Updated verdict
 
@@ -184,4 +205,9 @@ Reproduced from the data: the class counts, κ, the ties, the emissivity fit, 33
 6 h 45 min and the 1 Hz PNG sampling. Not reproduced: 778,065 frames (777,775 in both
 the HDF5 and the MP4 files), 24,361 PNGs (24,425), Success unanimity 46.3 % (50.7 %),
 and "white frames removed" (they are NaN-blanked and still in both formats; print 010
-has 8 more). Print 64's length in the Overview is wrong.
+has 8 more mid-recording, the only other print with blanked frames). Print 64's
+length in the Overview is wrong. Most prints read above the stated 250 °C range.
+
+Open item: the v1 `04_Res_Overview.xlsx` (the only file that differs between RDR v1
+and v2) was not compared, because that download was declined. It is the remaining lead
+on the Success-unanimity figure of 46.3 %.
