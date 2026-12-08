@@ -1,0 +1,771 @@
+{
+  "manifest_rows": 307,
+  "readme_png_counts": [
+    "24.545",
+    "24543"
+  ],
+  "readme_license": "CC-BY-4.0",
+  "readme_cal_temp_range": [
+    "025",
+    "256"
+  ],
+  "doe_columns": [
+    "Sampel nr.",
+    ".stl file name",
+    ".gcode file name",
+    ".png file name",
+    "Length (mm)",
+    "Fan Speed (%)",
+    "Print Speed (mm/s)",
+    "Layer Height (mm)"
+  ],
+  "doe_rows": 256,
+  "doe_sample_nr_unique": 256,
+  "doe_levels": {
+    "Length (mm)": [
+      10.0,
+      12.5,
+      15.0,
+      20.0
+    ],
+    "Fan Speed (%)": [
+      0,
+      14,
+      28,
+      42,
+      57,
+      71,
+      85,
+      100
+    ],
+    "Print Speed (mm/s)": [
+      20,
+      37,
+      54,
+      71,
+      88,
+      105,
+      122,
+      140
+    ],
+    "Layer Height (mm)": [
+      0.05,
+      0.1,
+      0.2,
+      0.3
+    ]
+  },
+  "doe_unique_combos": 256,
+  "doe_gsd_arithmetic": 256,
+  "doe_level_balance": {
+    "Length (mm)": {
+      "10.0": 64,
+      "12.5": 64,
+      "15.0": 64,
+      "20.0": 64
+    },
+    "Fan Speed (%)": {
+      "0": 32,
+      "14": 32,
+      "28": 32,
+      "42": 32,
+      "57": 32,
+      "71": 32,
+      "85": 32,
+      "100": 32
+    },
+    "Print Speed (mm/s)": {
+      "20": 32,
+      "37": 32,
+      "54": 32,
+      "71": 32,
+      "88": 32,
+      "105": 32,
+      "122": 32,
+      "140": 32
+    },
+    "Layer Height (mm)": {
+      "0.05": 64,
+      "0.1": 64,
+      "0.2": 64,
+      "0.3": 64
+    }
+  },
+  "doe_speed_levels_are_linspace": false,
+  "doe_fan_levels_are_linspace": false,
+  "doe_prefix_matches_length": 256,
+  "doe_sample_equals_gcode_num": 256,
+  "ov_sheet": "Tabelle1",
+  "ov_columns": [
+    "Sample nr.",
+    "Length",
+    "Print Speed",
+    "Fan Speed",
+    "Layer Thickness",
+    "Room Temperature",
+    "Weight",
+    "Thickness1",
+    "Thickness2",
+    "Thickness3",
+    "LengthA",
+    "LengthB",
+    "LengthC",
+    "Failure votes",
+    "Transition votes",
+    "Success votes",
+    "Classification"
+  ],
+  "ov_rows": 256,
+  "ov_sample_range": [
+    1,
+    256,
+    256
+  ],
+  "class_counts": {
+    "Transition": 108,
+    "Success": 75,
+    "Failure": 73
+  },
+  "vote_sum_per_row_unique": [
+    3
+  ],
+  "tie_rows": 7,
+  "tie_classifications": {
+    "Transition": 7
+  },
+  "majority_matches_classification": true,
+  "fleiss_kappa": 0.4872193684382866,
+  "fleiss_Pbar": 0.66015625,
+  "fleiss_Pe": 0.3372531467013889,
+  "category_vote_shares_F_T_S": [
+    0.3333333333333333,
+    0.3776041666666667,
+    0.2890625
+  ],
+  "unanimity": {
+    "Failure": {
+      "unanimous": 60,
+      "n_class": 73,
+      "pct": 82.2
+    },
+    "Transition": {
+      "unanimous": 31,
+      "n_class": 108,
+      "pct": 28.7
+    },
+    "Success": {
+      "unanimous": 38,
+      "n_class": 75,
+      "pct": 50.7
+    },
+    "Transition_excl_ties": 30.7,
+    "Success_incl_ties": 46.3
+  },
+  "ov_nulls": {
+    "Weight": 0,
+    "Thickness1": 0,
+    "Thickness2": 0,
+    "Thickness3": 0,
+    "LengthA": 0,
+    "LengthB": 0,
+    "LengthC": 0
+  },
+  "ov_zero_cells": {
+    "Weight": 0,
+    "Thickness1": 30,
+    "Thickness2": 8,
+    "Thickness3": 27,
+    "LengthA": 0,
+    "LengthB": 0,
+    "LengthC": 0
+  },
+  "zero_cells_classes": {
+    "Thickness1": {
+      "Failure": 30
+    },
+    "Thickness2": {
+      "Failure": 8
+    },
+    "Thickness3": {
+      "Failure": 27
+    }
+  },
+  "room_temp_range": [
+    22.1,
+    26.1
+  ],
+  "weight_range_g": [
+    70.9,
+    152.7
+  ],
+  "ov_vs_doe_param_match": 255,
+  "ov_vs_doe_mismatches": [
+    {
+      "Sample nr.": 64,
+      "Length": 12.5,
+      "Length (mm)": 10.0,
+      ".gcode file name": "02_Gcode_SW10_064"
+    }
+  ],
+  "sample_226": {
+    "Sample nr.": "226",
+    "Length": 20.0,
+    "Print Speed": "88",
+    "Fan Speed": "28",
+    "Layer Thickness": 0.1,
+    "Room Temperature": 23.0,
+    "Weight": 141.3,
+    "Thickness1": 0.495,
+    "Thickness2": 0.378,
+    "Thickness3": 0.716,
+    "LengthA": 20.2,
+    "LengthB": 19.27,
+    "LengthC": 19.33,
+    "Failure votes": "1",
+    "Transition votes": "2",
+    "Success votes": "0",
+    "Classification": "Transition"
+  },
+  "sample_226_doe": {
+    "Sampel nr.": "226",
+    ".stl file name": "01_Doc_CAD_20.stl",
+    ".gcode file name": "02_Gcode_SW20_226",
+    ".png file name": "01_Doc_Pic_226",
+    "Length (mm)": 20.0,
+    "Fan Speed (%)": "28",
+    "Print Speed (mm/s)": "88",
+    "Layer Height (mm)": 0.1
+  },
+  "cal_set_temps": [
+    25,
+    50,
+    75,
+    100,
+    125,
+    150,
+    175,
+    200,
+    225,
+    250
+  ],
+  "cal_emissivities": [
+    0.7,
+    0.8,
+    0.9,
+    1.0
+  ],
+  "cal_frame_counts": {
+    "25_0.7": 96,
+    "25_0.8": 96,
+    "25_0.9": 60,
+    "25_1.0": 60,
+    "50_0.7": 96,
+    "50_0.8": 96,
+    "50_0.9": 96,
+    "50_1.0": 96,
+    "75_0.7": 96,
+    "75_0.8": 96,
+    "75_0.9": 96,
+    "75_1.0": 96,
+    "100_0.7": 96,
+    "100_0.8": 96,
+    "100_0.9": 96,
+    "100_1.0": 60,
+    "125_0.7": 96,
+    "125_0.8": 96,
+    "125_0.9": 96,
+    "125_1.0": 96,
+    "150_0.7": 96,
+    "150_0.8": 96,
+    "150_0.9": 96,
+    "150_1.0": 96,
+    "175_0.7": 96,
+    "175_0.8": 96,
+    "175_0.9": 96,
+    "175_1.0": 96,
+    "200_0.7": 96,
+    "200_0.8": 96,
+    "200_0.9": 96,
+    "200_1.0": 96,
+    "225_0.7": 96,
+    "225_0.8": 96,
+    "225_0.9": 96,
+    "225_1.0": 60,
+    "250_0.7": 96,
+    "250_0.8": 96,
+    "250_0.9": 96,
+    "250_1.0": 96
+  },
+  "cal_resolutions": [
+    0.03125,
+    0.05
+  ],
+  "cal_n_frames_min_max": [
+    60,
+    96
+  ],
+  "cal_means": {
+    "25_0.7": 25.4,
+    "25_0.8": 25.4,
+    "25_0.9": 25.405,
+    "25_1.0": 25.415,
+    "50_0.7": 53.6,
+    "50_0.8": 50.3,
+    "50_0.9": 47.7,
+    "50_1.0": 45.1208,
+    "75_0.7": 81.5,
+    "75_0.8": 75.2,
+    "75_0.9": 70.2,
+    "75_1.0": 66.1,
+    "100_0.7": 107.8,
+    "100_0.8": 98.8,
+    "100_0.9": 111.6,
+    "100_1.0": 85.1817,
+    "125_0.7": 132.0,
+    "125_0.8": 120.6,
+    "125_0.9": 111.6,
+    "125_1.0": 103.9,
+    "150_0.7": 163.7,
+    "150_0.8": 149.3,
+    "150_0.9": 137.7,
+    "150_1.0": 128.7125,
+    "175_0.7": 189.5,
+    "175_0.8": 172.7,
+    "175_0.9": 159.1,
+    "175_1.0": 148.0,
+    "200_0.7": 225.0,
+    "200_0.8": 204.7,
+    "200_0.9": 188.5,
+    "200_1.0": 175.1,
+    "225_0.7": 249.8,
+    "225_0.8": 227.1,
+    "225_0.9": 209.0,
+    "225_1.0": 192.885,
+    "250_0.7": 274.7,
+    "250_0.8": 249.7,
+    "250_0.9": 229.6,
+    "250_1.0": 213.0
+  },
+  "cal_fit_dat": {
+    "slope": -104.215,
+    "intercept": 84.8482,
+    "R2": 0.9933,
+    "eps_cal": 0.81417,
+    "avg_error_per_eps": {
+      "0.7": 12.8,
+      "0.8": -0.12,
+      "0.9": -8.4595,
+      "1.0": -19.1585
+    }
+  },
+  "cal_error_vs_temp_slope_per_eps": {
+    "0.7": 0.1179,
+    "0.8": 0.0071,
+    "0.9": -0.0965,
+    "1.0": -0.1561
+  },
+  "cal_100_0.9_mean": 111.6,
+  "cal_fit_workbook": {
+    "slope": -103.0937,
+    "intercept": 81.9368,
+    "R2": 0.9902,
+    "eps_cal": 0.79478
+  },
+  "cal_workbook_cell_eps_error0": 0.793687,
+  "stl": {
+    "10": {
+      "triangles": 12,
+      "bbox_min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        10.0,
+        0.4,
+        12.0
+      ],
+      "size": [
+        10.0,
+        0.4,
+        12.0
+      ]
+    },
+    "12.5": {
+      "triangles": 12,
+      "bbox_min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        12.5,
+        0.4,
+        12.0
+      ],
+      "size": [
+        12.5,
+        0.4,
+        12.0
+      ]
+    },
+    "15": {
+      "triangles": 12,
+      "bbox_min": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "bbox_max": [
+        15.0,
+        0.4,
+        12.0
+      ],
+      "size": [
+        15.0,
+        0.4,
+        12.0
+      ]
+    },
+    "20": {
+      "triangles": 12,
+      "bbox_min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        20.0,
+        0.4,
+        12.0
+      ],
+      "size": [
+        20.0,
+        0.4,
+        12.0
+      ]
+    }
+  },
+  "gcode_member_count": 257,
+  "gcode_odd_names": [
+    "02_Gcode_SW10_057_t1.gcode"
+  ],
+  "3mf_settings": {
+    "nozzle_diameter": "0.4",
+    "bed_temperature": "100",
+    "first_layer_temperature": "250",
+    "first_layer_bed_temperature": "100",
+    "first_layer_height": "0.2",
+    "layer_height": "0.1",
+    "brim_width": "5",
+    "skirt_distance": "2",
+    "skirt_height": "1",
+    "skirts": "1",
+    "disable_fan_first_layers": "1",
+    "perimeter_speed": "140",
+    "travel_speed": "180"
+  },
+  "3mf_model_size": [
+    10.0,
+    0.4,
+    12.0
+  ],
+  "gcode_M104_unique": [
+    [
+      "250"
+    ]
+  ],
+  "gcode_M140_unique": [
+    [
+      "100"
+    ]
+  ],
+  "gcode_nozzle_unique": [
+    [
+      "0.4"
+    ]
+  ],
+  "gcode_first_Z_unique": [
+    0.2
+  ],
+  "gcode_layer_heights": [
+    0.05,
+    0.1,
+    0.2,
+    0.3
+  ],
+  "gcode_objects": [
+    "1_SingleWall_10.stl"
+  ],
+  "gcode_skirt_brim_sections_dist": {
+    "1": 257
+  },
+  "gcode_fan_first_layer_count": 0,
+  "gcode_doe_merged": 257,
+  "layer_match": 257,
+  "fan_match": 256,
+  "fan_match_in_set": 256,
+  "speed_exact_match": 36,
+  "speed_within_1": 217,
+  "speed_within_1p5": 233,
+  "length_match_xspan": 257,
+  "fan_mismatches": [
+    {
+      "name": "02_Gcode_SW20_216.gcode",
+      "fan_pct": 14,
+      "Fan Speed (%)": 71
+    }
+  ],
+  "speed_mismatches": [
+    {
+      "name": "02_Gcode_SW10_014.gcode",
+      "pspeed": 107.83333333333333,
+      "Print Speed (mm/s)": 140
+    },
+    {
+      "name": "02_Gcode_SW10_016.gcode",
+      "pspeed": 107.83333333333333,
+      "Print Speed (mm/s)": 140
+    },
+    {
+      "name": "02_Gcode_SW10_026.gcode",
+      "pspeed": 107.83333333333333,
+      "Print Speed (mm/s)": 122
+    },
+    {
+      "name": "02_Gcode_SW10_028.gcode",
+      "pspeed": 107.83333333333333,
+      "Print Speed (mm/s)": 122
+    },
+    {
+      "name": "02_Gcode_SW10_038.gcode",
+      "pspeed": 103.15,
+      "Print Speed (mm/s)": 105
+    },
+    {
+      "name": "02_Gcode_SW10_040.gcode",
+      "pspeed": 103.15,
+      "Print Speed (mm/s)": 105
+    },
+    {
+      "name": "02_Gcode_SW10_074.gcode",
+      "pspeed": 107.83333333333333,
+      "Print Speed (mm/s)": 122
+    },
+    {
+      "name": "02_Gcode_SW10_076.gcode",
+      "pspeed": 107.83333333333333,
+      "Print Speed (mm/s)": 122
+    },
+    {
+      "name": "02_Gcode_SW10_086.gcode",
+      "pspeed": 103.15,
+      "Print Speed (mm/s)": 105
+    },
+    {
+      "name": "02_Gcode_SW10_088.gcode",
+      "pspeed": 103.15,
+      "Print Speed (mm/s)": 105
+    },
+    {
+      "name": "02_Gcode_SW12.5_126.gcode",
+      "pspeed": 107.83333333333333,
+      "Print Speed (mm/s)": 140
+    },
+    {
+      "name": "02_Gcode_SW12.5_128.gcode",
+      "pspeed": 107.83333333333333,
+      "Print Speed (mm/s)": 140
+    },
+    {
+      "name": "02_Gcode_SW15_134.gcode",
+      "pspeed": 103.15,
+      "Print Speed (mm/s)": 105
+    },
+    {
+      "name": "02_Gcode_SW15_136.gcode",
+      "pspeed": 103.15,
+      "Print Speed (mm/s)": 105
+    },
+    {
+      "name": "02_Gcode_SW15_174.gcode",
+      "pspeed": 107.83333333333333,
+      "Print Speed (mm/s)": 140
+    },
+    {
+      "name": "02_Gcode_SW15_176.gcode",
+      "pspeed": 107.83333333333333,
+      "Print Speed (mm/s)": 140
+    },
+    {
+      "name": "02_Gcode_SW15_186.gcode",
+      "pspeed": 107.83333333333333,
+      "Print Speed (mm/s)": 122
+    },
+    {
+      "name": "02_Gcode_SW15_188.gcode",
+      "pspeed": 107.83333333333333,
+      "Print Speed (mm/s)": 122
+    },
+    {
+      "name": "02_Gcode_SW20_222.gcode",
+      "pspeed": 107.83333333333333,
+      "Print Speed (mm/s)": 140
+    },
+    {
+      "name": "02_Gcode_SW20_224.gcode",
+      "pspeed": 107.83333333333333,
+      "Print Speed (mm/s)": 140
+    },
+    {
+      "name": "02_Gcode_SW20_234.gcode",
+      "pspeed": 107.83333333333333,
+      "Print Speed (mm/s)": 122
+    },
+    {
+      "name": "02_Gcode_SW20_236.gcode",
+      "pspeed": 107.83333333333333,
+      "Print Speed (mm/s)": 122
+    },
+    {
+      "name": "02_Gcode_SW20_246.gcode",
+      "pspeed": 103.15,
+      "Print Speed (mm/s)": 105
+    },
+    {
+      "name": "02_Gcode_SW20_248.gcode",
+      "pspeed": 103.15,
+      "Print Speed (mm/s)": 105
+    }
+  ],
+  "gcode_names_missing_from_zip": [
+    "02_Gcode_SW12.5_065.gcode",
+    "02_Gcode_SW12.5_066.gcode",
+    "02_Gcode_SW12.5_067.gcode",
+    "02_Gcode_SW12.5_068.gcode",
+    "02_Gcode_SW12.5_069.gcode",
+    "02_Gcode_SW12.5_070.gcode",
+    "02_Gcode_SW12.5_071.gcode",
+    "02_Gcode_SW12.5_072.gcode",
+    "02_Gcode_SW12.5_073.gcode",
+    "02_Gcode_SW12.5_074.gcode",
+    "02_Gcode_SW12.5_075.gcode",
+    "02_Gcode_SW12.5_076.gcode",
+    "02_Gcode_SW12.5_077.gcode",
+    "02_Gcode_SW12.5_078.gcode",
+    "02_Gcode_SW12.5_079.gcode",
+    "02_Gcode_SW12.5_080.gcode",
+    "02_Gcode_SW12.5_081.gcode",
+    "02_Gcode_SW12.5_082.gcode",
+    "02_Gcode_SW12.5_083.gcode",
+    "02_Gcode_SW12.5_084.gcode",
+    "02_Gcode_SW12.5_085.gcode",
+    "02_Gcode_SW12.5_086.gcode",
+    "02_Gcode_SW12.5_087.gcode",
+    "02_Gcode_SW12.5_088.gcode",
+    "02_Gcode_SW12.5_089.gcode",
+    "02_Gcode_SW12.5_090.gcode",
+    "02_Gcode_SW12.5_091.gcode",
+    "02_Gcode_SW12.5_092.gcode",
+    "02_Gcode_SW12.5_093.gcode",
+    "02_Gcode_SW12.5_094.gcode",
+    "02_Gcode_SW12.5_095.gcode",
+    "02_Gcode_SW12.5_096.gcode",
+    "02_Gcode_SW12.5_097.gcode",
+    "02_Gcode_SW12.5_098.gcode",
+    "02_Gcode_SW12.5_099.gcode",
+    "02_Gcode_SW12.5_100.gcode",
+    "02_Gcode_SW12.5_101.gcode",
+    "02_Gcode_SW12.5_102.gcode",
+    "02_Gcode_SW12.5_103.gcode"
+  ],
+  "gcode_names_extra_in_zip": [
+    "02_Gcode_SW10_057_t1.gcode",
+    "02_Gcode_SW10_065.gcode",
+    "02_Gcode_SW10_066.gcode",
+    "02_Gcode_SW10_067.gcode",
+    "02_Gcode_SW10_068.gcode",
+    "02_Gcode_SW10_069.gcode",
+    "02_Gcode_SW10_070.gcode",
+    "02_Gcode_SW10_071.gcode",
+    "02_Gcode_SW10_072.gcode",
+    "02_Gcode_SW10_073.gcode",
+    "02_Gcode_SW10_074.gcode",
+    "02_Gcode_SW10_075.gcode",
+    "02_Gcode_SW10_076.gcode",
+    "02_Gcode_SW10_077.gcode",
+    "02_Gcode_SW10_078.gcode",
+    "02_Gcode_SW10_079.gcode",
+    "02_Gcode_SW10_080.gcode",
+    "02_Gcode_SW10_081.gcode",
+    "02_Gcode_SW10_082.gcode",
+    "02_Gcode_SW10_083.gcode",
+    "02_Gcode_SW10_084.gcode",
+    "02_Gcode_SW10_085.gcode",
+    "02_Gcode_SW10_086.gcode",
+    "02_Gcode_SW10_087.gcode",
+    "02_Gcode_SW10_088.gcode",
+    "02_Gcode_SW10_089.gcode",
+    "02_Gcode_SW10_090.gcode",
+    "02_Gcode_SW10_091.gcode",
+    "02_Gcode_SW10_092.gcode",
+    "02_Gcode_SW10_093.gcode",
+    "02_Gcode_SW10_094.gcode",
+    "02_Gcode_SW10_095.gcode",
+    "02_Gcode_SW10_096.gcode",
+    "02_Gcode_SW10_097.gcode",
+    "02_Gcode_SW10_098.gcode",
+    "02_Gcode_SW10_099.gcode",
+    "02_Gcode_SW10_100.gcode",
+    "02_Gcode_SW10_101.gcode",
+    "02_Gcode_SW10_102.gcode",
+    "02_Gcode_SW10_103.gcode"
+  ],
+  "misnamed_39_xspans": [
+    12.1
+  ],
+  "sw10_057_duplicate": true,
+  "h5_shape": [
+    3489,
+    480,
+    640
+  ],
+  "h5_dtype": "float64",
+  "h5_bytes_GB": 8.575,
+  "h5_manifest_file_bytes": 1617357030,
+  "h5_read_seconds": 9.0,
+  "h5_n_frames": 3489,
+  "h5_all_nan_frames": {
+    "count": 74,
+    "first_0based": 3415,
+    "last_0based": 3488,
+    "first_1based": 3416,
+    "last_1based": 3489,
+    "contiguous": true
+  },
+  "h5_partial_nan_frames": 312,
+  "h5_valid_frames": 3103,
+  "h5_temp_range_valid": [
+    25.700000762939453,
+    268.6000061035156
+  ],
+  "h5_temp_mean_valid": 84.07381465543318,
+  "h5_pixels_over_250C": 816930,
+  "h5_duration_s_at_32Hz": 109.03125,
+  "frames_total_over_32Hz_seconds": 24314.53125,
+  "frames_total_hms": "6h 45m 14.5s",
+  "png_1Hz_seconds": 24361.0,
+  "timings_s": {
+    "connect + cr.manifest()": 0.01,
+    "read 00_README.txt": 0.0,
+    "read 01_Doc_DoE.csv": 0.0,
+    "read 04_Res_Overview.xlsx": 0.15,
+    "read 40 calibration .dat files": 0.01,
+    "read 01_Doc_Cal_Result.xlsx": 0.07,
+    "read 4 STL files": 0.0,
+    "read+scan 257 gcode members": 1.01,
+    "read_array(print 226 temperature)": 9.0,
+    "per-frame NaN/range scan": 9.62
+  },
+  "total_runtime_s": 19.91
+}

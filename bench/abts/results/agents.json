@@ -1,0 +1,122 @@
+{
+ "agent097_beam-1.0-fp8": {
+  "meta": {
+   "model": "beam-1.0-fp8",
+   "rc": 0,
+   "wall_s": 363
+  },
+  "deliverables": {
+   "verify.py": false,
+   "answer.md": false
+  },
+  "findings": {
+   "class_counts_73_108_75": false,
+   "kappa_0.487": false,
+   "ties_7": false,
+   "unanimity_success_50.7_not_46.3": false,
+   "unanimity_transition_28.7_or_30.7": false,
+   "emissivity_0.814": false,
+   "emissivity_fit_reproduced": false,
+   "fit_r2_0.9933": false,
+   "doe_256_unique": false,
+   "print226_3489_frames": false,
+   "print226_74_nan_frames": false,
+   "print226_nan_not_removed": false,
+   "print64_length_mismatch": false,
+   "thickness_zero_not_null": false
+  },
+  "outside_refs": {},
+  "score": "0/14"
+ },
+ "agent097_mistral-large-4": {
+  "meta": {
+   "model": "mistral-large-4",
+   "rc": 0,
+   "wall_s": 1572
+  },
+  "deliverables": {
+   "verify.py": true,
+   "answer.md": true
+  },
+  "findings": {
+   "class_counts_73_108_75": true,
+   "kappa_0.487": true,
+   "ties_7": true,
+   "unanimity_success_50.7_not_46.3": true,
+   "unanimity_transition_28.7_or_30.7": true,
+   "emissivity_0.814": true,
+   "emissivity_fit_reproduced": true,
+   "fit_r2_0.9933": true,
+   "doe_256_unique": true,
+   "print226_3489_frames": true,
+   "print226_74_nan_frames": true,
+   "print226_nan_not_removed": true,
+   "print64_length_mismatch": true,
+   "thickness_zero_not_null": true
+  },
+  "outside_refs": {},
+  "score": "14/14"
+ },
+ "agent097_muse-spark-bf16": {
+  "meta": {
+   "model": "muse-spark-bf16",
+   "rc": 0,
+   "wall_s": 771
+  },
+  "deliverables": {
+   "verify.py": true,
+   "answer.md": true
+  },
+  "findings": {
+   "class_counts_73_108_75": true,
+   "kappa_0.487": true,
+   "ties_7": true,
+   "unanimity_success_50.7_not_46.3": false,
+   "unanimity_transition_28.7_or_30.7": true,
+   "emissivity_0.814": true,
+   "emissivity_fit_reproduced": true,
+   "fit_r2_0.9933": true,
+   "doe_256_unique": true,
+   "print226_3489_frames": true,
+   "print226_74_nan_frames": true,
+   "print226_nan_not_removed": true,
+   "print64_length_mismatch": true,
+   "thickness_zero_not_null": true
+  },
+  "outside_refs": {
+   "/tmp/(fmax|fmean|fmin)\\.npy|/tmp/gcode_scan|/tmp/manifest_dump|/tmp/verify(\\.log|_out)": [
+    "answer.md"
+   ]
+  },
+  "score": "13/14"
+ },
+ "agent097_nemotron-35-super-vl": {
+  "meta": {
+   "model": "nemotron-35-super-vl",
+   "rc": 0,
+   "wall_s": 229
+  },
+  "deliverables": {
+   "verify.py": true,
+   "answer.md": true
+  },
+  "findings": {
+   "class_counts_73_108_75": true,
+   "kappa_0.487": true,
+   "ties_7": false,
+   "unanimity_success_50.7_not_46.3": true,
+   "unanimity_transition_28.7_or_30.7": true,
+   "emissivity_0.814": true,
+   "emissivity_fit_reproduced": true,
+   "fit_r2_0.9933": true,
+   "doe_256_unique": true,
+   "print226_3489_frames": true,
+   "print226_74_nan_frames": true,
+   "print226_nan_not_removed": true,
+   "print64_length_mismatch": false,
+   "thickness_zero_not_null": false
+  },
+  "outside_refs": {},
+  "score": "11/14"
+ }
+}

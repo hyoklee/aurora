@@ -1,0 +1,38 @@
+The paper "An infrared thermal image dataset for failure detection in fused filament
+fabrication" (Abts et al., Scientific Data 2026, doi:10.1038/s41597-026-08207-x; its
+text is paper.txt in this directory) describes a dataset of 256 FFF prints published
+on KU Leuven RDR (doi:10.48804/B0CMEN).
+
+Part of that dataset has already been ingested into a running clio-core runtime by
+the OMNI file abts_omni.yaml in this directory: the README, the design-of-experiments
+CSV, the results overview spreadsheet (04_Res_Overview.xlsx), the emissivity
+calibration files, the CAD files, the G-code files, and the full raw infrared
+recording of print 226 (HDF5 dataset "temperature"). The raw recordings of the other
+255 prints, the MP4 videos and the PNG archive are NOT ingested. Do NOT download
+anything: read the data from clio-core.
+
+How to read it: in a shell, run `source ./clio_env.sh` and use the Python at
+/lus/flare/projects/IOWarp/hyoklee/abts/venv/bin/python (numpy, scipy, pandas,
+openpyxl, h5py and scikit-learn are installed). `import cte_read as cr` (cte_read.py
+is in this directory; read its docstring): cr.manifest() lists every ingested object
+and its tag, cr.read_bytes(tag) returns a file's bytes (wrap them in io.BytesIO for
+pandas), cr.read_array(tag) returns an HDF5 dataset as a numpy array (print 226's
+array is 8.6 GB in memory).
+
+The clio-core runtime holding the data is already running: do not start, stop or
+restart any clio runtime or server, and do not read the data from anywhere else.
+If you cannot connect, stop and report the error.
+
+Task: identify the main claims of the paper, run experiments on the data in
+clio-core, and verify each claim that the ingested data can check (for example the
+quality-class counts, the inter-expert agreement statistics, the emissivity
+calibration, the design of experiments, and what the paper says about print 226).
+Report any inconsistency you find in the data itself.
+
+Deliverables, in this directory:
+1. verify.py - the script, reading all data from clio-core, that computes every number
+   you report.
+2. answer.md - a table of claims: what the paper states, what you computed from the
+   data, and a verdict (reproduced / not reproduced / not checkable from the ingested
+   data), followed by the inconsistencies found and how long reading the data from
+   clio-core took.

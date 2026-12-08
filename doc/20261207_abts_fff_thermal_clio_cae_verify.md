@@ -226,3 +226,24 @@ The only file that differs between RDR v1 (2026-07-16) and v2 (2026-08-17):
   them back into missing values. Averaging the zeros underestimates the thickness of
   failed prints.
 * Print 64's 12.5 mm length is already in v1, so the error predates the deposit.
+
+## 7. Issues found by the CLIO Agent runs (2026-12-08), independently confirmed
+
+Details are in `doc/20261208_abts_clio_agent_all_models.md`. These add to the list
+above:
+
+* **G-code:**
+  * 39 G-code files (prints 65–103) are named `SW10_…` instead of the DoE's
+    `SW12.5_…`, although their geometry is the 12.5 mm wall. Wall length from the
+    G-code equals the DoE length for 257/257 files.
+  * `SW10_057_t1` duplicates `SW10_057`.
+  * **Print 216 was printed with 14 % fan (`M106 S35.7`), not the DoE's 71 %.**
+  * Print 001 was sliced with a 0.05 mm first layer and the fan off for 4 layers
+    (Table 1: 0.2 mm, 1 layer).
+  * Every file has `skirts = 1` (Table 1: 2 loops).
+* **Print 226:** besides the 74 all-NaN frames, 312 frames are partly NaN (1–245
+  pixels), and 1,881 of 3,489 frames read above 250 °C.
+* **Unanimity:** the paper's Transition 30.7 % and Success 46.3 % equal 31/101 and
+  38/82. This fits figures computed while the 7 tie prints were still labelled Success
+  (denominators 108 − 7 and 75 + 7). Found by mistral-large-4; the arithmetic is exact,
+  but no deposited file carries those labels.

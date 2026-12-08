@@ -1,0 +1,41 @@
+{
+  "timings": {
+    "manifest": 0.015373945236206055,
+    "readme": 0.00015091896057128906,
+    "doe": 0.00011014938354492188,
+    "overview": 0.0006148815155029297,
+    "cal_result": 0.0009849071502685547,
+    "cal_dat": 0.0054912567138671875,
+    "gcode": 0.08718466758728027,
+    "print226": 9.852827548980713
+  },
+  "total_read": 9.962738275527954,
+  "wall": 21.733460187911987,
+  "kappa": 0.4872193684382866,
+  "Pbar": 0.66015625,
+  "Pe": 0.3372531467013889,
+  "fail_una": 60,
+  "trans_una": 31,
+  "succ_una": 38,
+  "fail_total": 73,
+  "trans_total": 108,
+  "succ_total": 75,
+  "one_each": 7,
+  "counts": {
+    "Transition": 108,
+    "Success": 75,
+    "Failure": 73
+  },
+  "a": -104.215,
+  "b": 84.84825,
+  "r2": 0.9933390790987692,
+  "eps_cal": 0.8141654272417598,
+  "n_frames": 3489,
+  "fully_nan": 74,
+  "partially_nan": 312,
+  "max_temp": 268.6000061035156,
+  "min_temp": 25.700000762939453,
+  "missing_gcode": 39,
+  "extra_gcode": 40,
+  "doe_vs_over_mismatch": 1
+}
