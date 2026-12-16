@@ -69,5 +69,11 @@ print(r.choices[0].finish_reason, r.usage)
 print(r.choices[0].message.content)
 ```
 
+The full test script is [`src/alcf_ai/test_ergo.py`](../src/alcf_ai/test_ergo.py)
+(it takes the cluster, model, max tokens, read timeout and prompt as arguments).
 Run it with the uv tool's interpreter:
-`~/.local/share/uv/tools/alcf-ai/bin/python test_ergo.py`.
+
+```bash
+~/.local/share/uv/tools/alcf-ai/bin/python src/alcf_ai/test_ergo.py minerva
+~/.local/share/uv/tools/alcf-ai/bin/python src/alcf_ai/test_ergo.py tara -n 4000
+```
