@@ -1,0 +1,29 @@
+--- alcf_ai/agent.py.orig	2026-12-16 16:45:26.000000000 +0000
++++ alcf_ai/agent.py	2026-12-16 16:45:26.000000000 +0000
+@@ -1088,7 +1088,7 @@
+     Additional arguments after ``--`` are forwarded to the agent.
+     """
+     if agent not in ("opencode", "codex"):
+-        if ctx.get_parameter_source("provider_prefix") != ParameterSource.DEFAULT:
++        if not _is_default_parameter(ctx, "provider_prefix"):
+             raise typer.BadParameter(
+                 "--provider-prefix is only supported for OpenCode and Codex",
+                 param_hint="--provider-prefix",
+@@ -1112,7 +1112,7 @@
+             )
+         if (
+             agent == "codex"
+-            and ctx.get_parameter_source("provider_prefix") != ParameterSource.DEFAULT
++            and not _is_default_parameter(ctx, "provider_prefix")
+         ):
+             raise typer.BadParameter(
+                 "--profile cannot be combined with --provider-prefix. "
+@@ -1259,7 +1259,7 @@
+     Generates a configuration template for the given agent.
+     """
+     if agent not in ("opencode", "codex", "pi"):
+-        if ctx.get_parameter_source("provider_prefix") != ParameterSource.DEFAULT:
++        if not _is_default_parameter(ctx, "provider_prefix"):
+             raise typer.BadParameter(
+                 "--provider-prefix is only supported for OpenCode, Codex, and pi",
+                 param_hint="--provider-prefix",

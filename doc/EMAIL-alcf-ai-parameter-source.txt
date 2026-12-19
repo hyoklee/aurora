@@ -1,0 +1,29 @@
+To: msalim@anl.gov
+Subject: alcf-ai 0.23.0: "agent run claude" always fails with "--provider-prefix is only supported for OpenCode and Codex"
+Attach: src/alcf_ai/alcf_ai_parameter_source.patch (in this repo)
+
+Hi Misha,
+
+I couldn't find a public repository or issue tracker for alcf-ai, so I'm reporting this bug to you directly, with a patch.
+
+With alcf-ai 0.23.0 (the latest on PyPI), "alcf-ai agent run claude" always fails, even without --provider-prefix:
+
+  $ alcf-ai agent run claude -m ergo -c minerva -- -p "Reply with OK."
+  Invalid value for --provider-prefix: --provider-prefix is only supported for OpenCode and Codex
+
+Cause: alcf_ai/agent.py imports ParameterSource from click.core, but Typer passes its own vendored ParameterSource enum. So the check
+
+  ctx.get_parameter_source("provider_prefix") != ParameterSource.DEFAULT
+
+is always true, even when the option was not given. The module already has _is_default_parameter(ctx, name), which compares by enum name to handle exactly this. It just isn't used in these three places:
+
+- run(): the check for agents other than opencode and codex. This breaks claude and aider.
+- run(): the codex --profile and --provider-prefix check. This rejects every codex --profile run.
+- configure(): the check for agents other than opencode, codex and pi. This breaks configure claude.
+
+Fix: replace each of the three checks with "not _is_default_parameter(ctx, "provider_prefix")". The attached patch does this. With it, "agent run claude -m ergo -c minerva" works on Aurora, and I've used it for several 90-minute Claude Code runs against Ergo.
+
+Environment: Python 3.13, typer 0.29.3, click 8.5.1, installed with uv tool install.
+
+Thanks,
+Hyokyung
