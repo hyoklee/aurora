@@ -7,7 +7,7 @@
   cte_abts.py frames226 <csv>  per-frame statistics of print 226's temperature
                                array, read from CTE
 
-Needs bench/abts/clio_env.sh sourced (clio-core bin/ and bench/golf on PYTHONPATH).
+Needs bench/abts/clio_env.sh sourced (clio-core bin/ and ~/golf/bench/golf on PYTHONPATH).
 """
 import os
 import sys
